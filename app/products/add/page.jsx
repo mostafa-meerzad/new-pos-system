@@ -175,11 +175,11 @@ export default function CreateProductPage() {
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-3xl font-bold">Add Product</h1>
         <Link href="/products">
-          <Button variant="outline">Back to Products</Button>
+          <Button variant="outline" className={"drop-shadow-2xl"}>Back to Products</Button>
         </Link>
       </div>
-
-      <form onSubmit={handleSubmit} className="max-w-3xl">
+    <div className="flex justify-center">
+      <form onSubmit={handleSubmit} className="min-w-4xl drop-shadow-2xl">
         <Card>
           <CardContent>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -370,6 +370,7 @@ export default function CreateProductPage() {
           </CardContent>
         </Card>
       </form>
+    </div>
     </div>
   );
 }

@@ -83,12 +83,13 @@ export async function middleware(req) {
     if (pathname.startsWith("/api")) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
+
     // For page routes, redirect to sign-in
     const url = new URL(signInPage, req.url);
     url.searchParams.set("callbackUrl", req.url); // Preserve the intended destination
     return NextResponse.redirect(url);
   }
-
+  
   // --- 3. Finally, check for permissions (now that we know the user is authenticated)
   if (rule?.action) {
     const userRole = token.role;

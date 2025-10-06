@@ -58,11 +58,12 @@ export default function CreateDriverPage() {
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-3xl font-bold">Add Delivery Driver</h1>
         <Link href="/drivers">
-          <Button variant="outline">Back to Driver</Button>
+          <Button variant="outline" className={"drop-shadow-2xl"}>Back to Driver</Button>
         </Link>
       </div>
 
-      <form onSubmit={handleSubmit} className="max-w-xl">
+      <div className="flex justify-center">
+      <form onSubmit={handleSubmit} className="min-w-4xl drop-shadow-2xl">
         <Card>
           <CardContent>
             <div className="grid grid-cols-1 gap-4">
@@ -105,6 +106,7 @@ export default function CreateDriverPage() {
           </CardContent>
         </Card>
       </form>
+      </div>
     </div>
   );
 }

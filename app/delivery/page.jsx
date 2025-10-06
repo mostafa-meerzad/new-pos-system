@@ -211,7 +211,7 @@ export default function DeliveryPage() {
           Deliveries
         </h1>
         <div className="flex items-center gap-3">
-          <Link href="/delivery/add-driver">
+          <Link href="/drivers/add">
             <Button className="bg-yellow-500 hover:bg-yellow-600 text-md">
               Add Driver
             </Button>

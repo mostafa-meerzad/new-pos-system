@@ -349,9 +349,6 @@ export default function AddSalePage() {
           <Image src={salesImage} width={80} height={80} alt="sales" />
           New Sale
         </h1>
-        <Link href="/sales">
-          <Button variant="outline">Back to Sales</Button>
-        </Link>
 
         <div className="flex gap-2">
           <Button

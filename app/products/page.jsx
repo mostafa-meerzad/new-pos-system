@@ -151,8 +151,10 @@ export default function ProductsPage() {
     }
 
     if (stockFilter !== "all") {
-      if (stockFilter === "in") result = result.filter((p) => p.stockQuantity > 0);
-      if (stockFilter === "out") result = result.filter((p) => p.stockQuantity === 0);
+      if (stockFilter === "in")
+        result = result.filter((p) => p.stockQuantity > 0);
+      if (stockFilter === "out")
+        result = result.filter((p) => p.stockQuantity === 0);
     }
 
     if (searchQuery) {
@@ -164,10 +166,18 @@ export default function ProductsPage() {
     }
 
     if (sortBy === "id") result.sort((a, b) => a.id - b.id);
-    if (sortBy === "stock") result.sort((a, b) => b.stockQuantity - a.stockQuantity);
+    if (sortBy === "stock")
+      result.sort((a, b) => b.stockQuantity - a.stockQuantity);
 
     return result;
-  }, [products, categoryFilter, statusFilter, stockFilter, sortBy, searchQuery]);
+  }, [
+    products,
+    categoryFilter,
+    statusFilter,
+    stockFilter,
+    sortBy,
+    searchQuery,
+  ]);
 
   const totalPages = Math.ceil(filteredData.length / itemsPerPage);
 
@@ -185,21 +195,36 @@ export default function ProductsPage() {
       {/* ----------------- Header ----------------- */}
       <div className="flex items-center justify-between">
         <h1 className="text-3xl font-bold flex items-center gap-2">
-          <Image src={ProductImg} width={100} height={100} alt="products page logo" />
+          <Image
+            src={ProductImg}
+            width={100}
+            height={100}
+            alt="products page logo"
+          />
           Product Management
         </h1>
         <div className="flex items-center gap-3">
-        <Link href="/products/add">
-          <Button className="bg-orange-500 hover:bg-orange-600 text-md">Add Product</Button>
-        </Link>
-        <BackToDashboardButton />
+          <Link href="/products/add">
+            <Button className="bg-orange-500 hover:bg-orange-600 text-md">
+              Add Product
+            </Button>
+          </Link>
+          <Link href="/products/add-category">
+            <Button className="bg-yellow-500 hover:bg-yellow-600 text-md">
+              Add Category
+            </Button>
+          </Link>
+          <BackToDashboardButton />
         </div>
       </div>
 
       {/* ----------------- Filters ----------------- */}
       <div className="flex flex-wrap items-center gap-4">
         {/* Category Filter - dynamically loaded */}
-        <Select value={String(categoryFilter)} onValueChange={(v) => setCategoryFilter(v)}>
+        <Select
+          value={String(categoryFilter)}
+          onValueChange={(v) => setCategoryFilter(v)}
+        >
           <SelectTrigger className="w-[160px]">
             <SelectValue placeholder="Category" />
           </SelectTrigger>
@@ -383,19 +408,35 @@ export default function ProductsPage() {
                           <Button size="sm" onClick={saveEdit}>
                             <Save className="w-4 h-4" /> Save
                           </Button>
-                          <Button size="sm" variant="ghost" onClick={cancelEdit}>
+                          <Button
+                            size="sm"
+                            variant="ghost"
+                            onClick={cancelEdit}
+                          >
                             Cancel
                           </Button>
                         </>
                       ) : (
                         <>
-                          <Button size="sm" variant="secondary" onClick={() => startEdit(p)}>
+                          <Button
+                            size="sm"
+                            variant="secondary"
+                            onClick={() => startEdit(p)}
+                          >
                             <Pencil className="w-4 h-4" />
                           </Button>
-                          <Button size="sm" variant="destructive" onClick={() => deleteProduct(p.id)}>
+                          <Button
+                            size="sm"
+                            variant="destructive"
+                            onClick={() => deleteProduct(p.id)}
+                          >
                             <Trash2 className="w-4 h-4" />
                           </Button>
-                          <Button size="sm" variant="outline" onClick={() => router.push(`/products/${p.id}`)}>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => router.push(`/products/${p.id}`)}
+                          >
                             <Eye className="w-4 h-4" />
                           </Button>
                         </>
@@ -418,7 +459,12 @@ export default function ProductsPage() {
       {/* ----------------- Pagination ----------------- */}
       {totalPages > 1 && (
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => goToPage(currentPage - 1)} disabled={currentPage === 1}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => goToPage(currentPage - 1)}
+            disabled={currentPage === 1}
+          >
             &lt;
           </Button>
 
@@ -428,7 +474,9 @@ export default function ProductsPage() {
               <Button
                 key={page}
                 variant={page === currentPage ? "default" : "outline"}
-                className={page === currentPage ? "bg-orange-500 text-white" : ""}
+                className={
+                  page === currentPage ? "bg-orange-500 text-white" : ""
+                }
                 size="sm"
                 onClick={() => goToPage(page)}
               >
@@ -437,7 +485,12 @@ export default function ProductsPage() {
             );
           })}
 
-          <Button variant="outline" size="sm" onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages}>
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => goToPage(currentPage + 1)}
+            disabled={currentPage === totalPages}
+          >
             &gt;
           </Button>
         </div>
